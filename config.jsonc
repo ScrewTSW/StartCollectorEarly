@@ -1,0 +1,13 @@
+{
+    // Level to start quest at
+    "StartingLevel": 1,
+    // Hide the Find Item tasks (cleans up the list a LOT)
+    "HideFindItemTasks": true,
+    // Remove found in raid requirement from Hand Over Item tasks
+    "RemoveFoundInRaidRequirement": false,
+    // Keep the requirement for required quests to be completed before collector can be completed
+    "PrerequisiteQuestCompletionRequired": true,
+    // If enabled, will hide quest completion tasks and show them one at a time
+    // Requires PrerequisiteQuestCompletionRequired: true
+    "PrerequisiteQuestCompletionVisibility": true
+}
