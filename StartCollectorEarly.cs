@@ -20,7 +20,7 @@ public record ModMetadata : IModMetadata
     public string ModGuid { get; init; } = "com.mattdokn.startcollectorearly";
     public string Name { get; init; } = "StartCollectorEarly";
     public string Author { get; init; } = "Mattdokn";
-    public List<string>? Contributors { get; init; } = ["tdancs (4.1.2 port)"];
+    public List<string>? Contributors { get; init; } = ["ScrewTSW (4.1.2 port)"];
     public SemanticVersioning.Version Version { get; init; } = new("1.5.1");
     public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.0");
     public bool HasPrepatcher { get; init; } = false;
