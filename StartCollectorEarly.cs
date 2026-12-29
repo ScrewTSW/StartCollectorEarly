@@ -20,9 +20,9 @@ public record ModMetadata : IModMetadata
     public string ModGuid { get; init; } = "com.mattdokn.startcollectorearly";
     public string Name { get; init; } = "StartCollectorEarly";
     public string Author { get; init; } = "Mattdokn";
-    public List<string>? Contributors { get; init; } = ["ScrewTSW (4.1.2 port)"];
-    public SemanticVersioning.Version Version { get; init; } = new("1.5.1");
-    public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.0");
+    public List<string>? Contributors { get; init; } = ["ScrewTSW (4.1.2 port)", "SPT 5.0 port"];
+    public SemanticVersioning.Version Version { get; init; } = new("2.0.0");
+    public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
     public bool HasPrepatcher { get; init; } = false;
     public List<string>? Incompatibilities { get; init; }
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; }
@@ -59,12 +59,19 @@ public class StartCollectorEarly(
 
             foreach (var origCondition in originalStartConditions)
             {
+                // 1.3.5 Collector also gates on trader loyalty, standing and level. Those are not
+                // quests, so they cannot become "complete quest X" finish conditions.
+                if (origCondition.ConditionType != "Quest")
+                {
+                    continue;
+                }
+
                 List<VisibilityCondition> prevConditionVis =
                 [
                     new VisibilityCondition
                     {
                         Id = _seededRandom.NextMongoId(),
-                        Target = previousConditionId,
+                        Target = previousConditionId ?? string.Empty,
                         OneSessionOnly = false,
                         ConditionType = "CompleteCondition"
                     }
